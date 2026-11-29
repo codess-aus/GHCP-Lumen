@@ -1,0 +1,33 @@
+# MkDocs site config: the home page uses a fully custom immersive template
+# (overrides/lumen.html); the script and reality-check pages use Material.
+site_name: LUMEN · Sunlight in. Superbugs out.
+site_url: https://codess-aus.github.io/GHCP-Lumen/
+site_description: A light-powered, community-owned immune system for Hyderabad's food.
+repo_url: https://github.com/codess-aus/GHCP-Lumen
+docs_dir: docs
+
+theme:
+  name: material
+  custom_dir: overrides
+  palette:
+    scheme: slate
+    primary: deep purple
+    accent: amber
+  font:
+    text: Inter
+    code: JetBrains Mono
+
+nav:
+  - Showcase: index.md
+  - Pitch script: script.md
+  - Reality check: reality-check.md
+
+# Raw slide renders are large; the site uses optimised crops in docs/img
+exclude_docs: |
+  assets/
+
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true

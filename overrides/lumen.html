@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUMEN · Sunlight in. Superbugs out.</title>
+  <meta name="description" content="LUMEN: a light-powered, community-owned immune system for Hyderabad's food. Clean Bite hackathon pitch, Domain 3: Biosecurity.">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E⚡%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="LUMEN · Sunlight in. Superbugs out.">
+  <meta property="og:description" content="Light between soil and stomach. A light-powered immune system for Hyderabad's food.">
+  <meta property="og:image" content="{{ base_url }}/img/plate-gold.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+Telugu:wght@600&family=Noto+Nastaliq+Urdu:wght@600&family=Noto+Sans+Devanagari:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ base_url }}/css/lumen.css">
+  <link rel="preload" as="image" href="{{ base_url }}/img/plate-dark.webp">
+  <!-- Adds the .js class early so reveal animations never hide content for no-JS visitors -->
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Entry gate: browsers only allow audio after a user gesture, so we ask once -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-inner">
+    <p class="eyebrow">Clean Bite · Hyderabad · 2199</p>
+    <h1 id="gate-title" class="gate-logo">LUMEN</h1>
+    <p class="gate-sub">A light-powered immune system for a city's food.</p>
+    <div class="gate-actions">
+      <button class="btn btn-glow" data-enter="sound"><span aria-hidden="true">🔊</span> Enter with sound</button>
+      <button class="btn btn-ghost" data-enter="silent">Enter in silence</button>
+    </div>
+    <p class="gate-hint">Best with headphones. Sound can be toggled any time.</p>
+  </div>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#dinner" aria-label="LUMEN, back to top"><span class="bolt" aria-hidden="true">⚡</span>LUMEN</a>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  <button class="sound-toggle" id="soundToggle" aria-pressed="false">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">Sound off</span>
+  </button>
+  <div class="clock" id="clock" role="img" aria-label="Doomsday clock: seven seconds to midnight">23<b>:</b>59<b>:</b>53</div>
+</header>
+
+<nav class="dots" aria-label="Chapters">
+  <ol id="dots"></ol>
+</nav>
+
+<canvas id="motes" class="motes" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<!-- 1 · HOOK -->
+<section class="chap hero" id="dinner" data-title="Served for dinner" aria-labelledby="h-dinner">
+  <div class="hero-plate">
+    <img src="{{ base_url }}/img/plate-dark.webp" alt="A steel plate of rice, dal and spinach lit from above, steam rising." width="1162" height="1195">
+    <div class="crimson" aria-hidden="true"></div>
+    <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow reveal">Clean Bite · Hyderabad, 2199 · 40 million people</p>
+    <p class="lede reveal">The next pandemic won't come through the hospital door.</p>
+    <h2 id="h-dinner" class="mega reveal delay">It will be <span class="grad-crimson">served for dinner.</span></h2>
+    <p class="stat-line reveal delay2"><strong>7 in 10</strong> common infections no longer respond to first-line antibiotics.</p>
+  </div>
+  <a href="#warning" class="scroll-cue" aria-label="Scroll to the next chapter"><span></span></a>
+</section>
+
+<!-- 2 · RESEARCH -->
+<section class="chap warning" id="warning" data-title="The warning we ignored" aria-labelledby="h-warning">
+  <div class="split">
+    <div class="map-wrap reveal">
+      <img src="{{ base_url }}/img/musi-map.webp" alt="Archival-style map of Hyderabad with the Musi River glowing toxic violet-red as it flows to farms and fish ponds." loading="lazy" width="924" height="1300">
+      <div class="river-pulse" aria-hidden="true"></div>
+      <span class="pin pin-a" aria-hidden="true">Patancheru</span>
+      <span class="pin pin-b" aria-hidden="true">Musi River</span>
+    </div>
+    <div>
+      <p class="eyebrow reveal">From the archives</p>
+      <h2 id="h-warning" class="title reveal">The warning we ignored</h2>
+      <article class="card evidence reveal">
+        <p class="year">2007 · Patancheru</p>
+        <p class="big"><span class="count" data-to="31000">31,000</span> <small>µg/L</small></p>
+        <p>Ciprofloxacin in drug-factory effluent: <strong>over 1,000×</strong> the level toxic to bacteria. The highest pharmaceutical levels ever reported in effluent.</p>
+        <p class="cite">Larsson et al., J. Hazard. Mater. 2007</p>
+      </article>
+      <article class="card evidence reveal">
+        <p class="year">2016 · Hyderabad</p>
+        <p class="big"><span class="count" data-to="28">28</span> <small>of 28 sites contaminated</small></p>
+        <p>Multidrug-resistant bacteria in <strong>over 95%</strong> of samples.</p>
+        <p class="cite">Lübbert et al., Infection 2017</p>
+      </article>
+      <article class="card evidence alert reveal">
+        <p class="year">Then</p>
+        <p class="big-text">The river watered the farms.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · PROBLEM LOOP -->
+<section class="chap loop" id="loop" data-title="Superbugs have a supply chain" aria-labelledby="h-loop">
+  <div class="split">
+    <div>
+      <p class="eyebrow reveal">The problem</p>
+      <h2 id="h-loop" class="title reveal">Superbugs have a supply chain.<br><span class="grad-gold">It's ours.</span></h2>
+      <p class="lede reveal">Every link is a door. <strong>The plate is the last one.</strong></p>
+      <p class="reveal muted">Upstream fixes must shut the tap. But this soil holds two centuries of contamination. So how do we feed forty million people safely, while the earth heals?</p>
+    </div>
+    <figure class="ring reveal" role="img" aria-label="Loop diagram: Factory, River, Field and fish pond, Market, Plate, Gut, Sewer, and back to River. A crimson superbug travels the loop.">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="soil" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#5b2a8e"/><stop offset=".55" stop-color="#2a1640"/><stop offset="1" stop-color="#0B1026" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="200" cy="200" r="110" fill="url(#soil)"/>
+        <circle cx="200" cy="200" r="90" class="strata"/><circle cx="200" cy="200" r="70" class="strata"/><circle cx="200" cy="200" r="50" class="strata"/>
+        <text x="200" y="196" class="ring-mid">2007 → 2199</text>
+        <text x="200" y="216" class="ring-small">in the soil</text>
+        <path id="loopPath" d="M200,45 a155,155 0 1,1 -0.1,0" class="loop-line"/>
+        <circle r="9" class="bug" filter="url(#glow)">
+          <animateMotion dur="9s" repeatCount="indefinite"><mpath href="#loopPath"/></animateMotion>
+        </circle>
+      </svg>
+      <ul class="nodes" aria-hidden="true">
+        <li style="--a:0">Factory</li><li style="--a:51.4">River</li><li style="--a:102.8">Field &amp; fish pond</li>
+        <li style="--a:154.2">Market</li><li style="--a:205.7" class="hot">Plate</li><li style="--a:257.1">Gut</li><li style="--a:308.5">Sewer</li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<!-- 4 · STAKES -->
+<section class="chap stakes" id="stakes" data-title="The poorest plate" aria-labelledby="h-stakes">
+  <div class="stakes-grid">
+    <div class="aisle reveal" aria-hidden="true">
+      <span>Shrink-wrapped.<br>Refrigerated.<br>Tested.</span>
+    </div>
+    <img class="cart reveal" src="{{ base_url }}/img/street-cart.webp" alt="At dusk under a single bulb, a mother buys coriander at a street cart while her small daughter holds her hand." loading="lazy" width="1163" height="1291">
+    <div class="stakes-copy">
+      <p class="eyebrow reveal">The stakes</p>
+      <h2 id="h-stakes" class="title reveal">The poorest plate is the <span class="grad-crimson">most dangerous plate.</span></h2>
+      <div class="stats reveal">
+        <div><b><span class="count" data-to="150">150</span>M</b><span>foodborne illnesses a year, South-East Asia</span></div>
+        <div><b><span class="count" data-to="175000">175,000</span></b><span>deaths a year</span></div>
+        <div class="hot"><b>≈<span class="count" data-to="3">3</span>M</b><span>cases a year in a city of 40 million, before resistance makes them untreatable</span></div>
+      </div>
+      <p class="muted reveal">Who eats the cheapest greens, grown with the dirtiest water? The poorest families. The children. <span class="cite">Source: WHO, FERG South-East Asia. City figure scaled, illustrative.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · THE FLIP -->
+<section class="chap flip" id="flip" data-title="The flip" aria-labelledby="h-flip">
+  <div class="skyline">
+    <img src="{{ base_url }}/img/skyline.webp" alt="Hyderabad skyline with the Charminar at night, thousands of tiny lights glowing violet and gold." loading="lazy" width="1800" height="557">
+    <canvas id="plates" aria-hidden="true"></canvas>
+  </div>
+  <div class="flip-copy">
+    <span class="stamp reveal" aria-hidden="true">ZERO TRUST</span>
+    <p class="lede reveal">You can't sterilise a city.</p>
+    <h2 id="h-flip" class="mega reveal delay"><span class="grad-gold">But you can protect every plate.</span></h2>
+    <ul class="chips reveal delay2" aria-label="Zero-trust food principles">
+      <li>Never assume</li><li>Always verify</li><li>Clean what fails</li><li>Waste nothing</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6 · REVEAL -->
+<section class="chap reveal-lumen" id="lumen" data-title="Introducing LUMEN" aria-labelledby="h-lumen">
+  <canvas id="bolt" aria-hidden="true"></canvas>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="lumen-core">
+    <h2 id="h-lumen" class="wordmark">LUMEN</h2>
+    <p class="dict"><span class="typed" data-text="lu·men (n.) 1. a unit of light. 2. the inside of the gut, the space every superbug is trying to reach.">lu·men (n.) 1. a unit of light. 2. the inside of the gut, the space every superbug is trying to reach.</span></p>
+    <p class="lede">A light-powered immune system for Hyderabad's food.</p>
+    <ul class="orbit" aria-label="The four organs of LUMEN">
+      <li><a href="#see" class="organ"><span aria-hidden="true">👁</span>SEE</a></li>
+      <li><a href="#speak" class="organ"><span aria-hidden="true">🍃</span>SPEAK</a></li>
+      <li><a href="#strike" class="organ"><span aria-hidden="true">⚡</span>STRIKE</a></li>
+      <li><a href="#share" class="organ"><span aria-hidden="true">🤝</span>SHARE</a></li>
+    </ul>
+    <p class="tagline">Sunlight in. Superbugs out.</p>
+  </div>
+</section>
+
+<!-- 7 · SEE -->
+<section class="chap see" id="see" data-title="SEE: Prism + Superbug Weather" aria-labelledby="h-see">
+  <div class="split">
+    <div class="scanner reveal">
+      <img src="{{ base_url }}/img/prism.webp" alt="A handheld Prism scanner with turmeric-gold trim projects a violet laser line across spinach at a busy market." loading="lazy" width="1068" height="1300">
+      <div class="laser" aria-hidden="true"></div>
+      <div class="readout" aria-hidden="true"><span id="scanState" class="ok">SAFE ✓</span> · <span id="scanSec">8</span> sec</div>
+    </div>
+    <div>
+      <p class="eyebrow violet reveal">Organ 1 · SEE</p>
+      <h2 id="h-see" class="title reveal">Point. Scan. <span class="grad-violet">Know.</span></h2>
+      <p class="reveal"><strong>Prism:</strong> light reads a bacterium's fingerprint. In seconds. Every bacterium scatters laser light in its own way.</p>
+      <div class="chip-big reveal"><b><span class="count" data-to="89">89</span>%</b><span>2019: laser spectroscopy + deep learning told drug-resistant from treatable <em>Staph</em>, without a lab culture. <span class="cite">Ho et al., Nature Communications</span></span></div>
+      <div class="weather reveal" role="region" aria-labelledby="wx-title">
+        <div class="wx-head"><h3 id="wx-title">Superbug Weather · Tuesday</h3><span class="live">● LIVE</span></div>
+        <div class="wx-map" aria-hidden="true">
+          <i class="front f1"></i><i class="front f2"></i><i class="front f3"></i>
+          <span class="wx-pin high" style="left:58%;top:22%">East canal: HIGH</span>
+          <span class="wx-pin low" style="left:8%;top:64%">Old City market: LOW</span>
+        </div>
+        <p class="wx-q">Hear the morning forecast, by voice:</p>
+        <div class="langs" role="group" aria-label="Forecast language">
+          <button type="button" data-lang="te-IN" lang="te">తెలుగు</button>
+          <button type="button" data-lang="ur-PK" lang="ur">اردو</button>
+          <button type="button" data-lang="hi-IN" lang="hi">हिन्दी</button>
+          <button type="button" data-lang="en-IN" lang="en">English</button>
+        </div>
+        <p class="wx-text" id="wxText" aria-live="polite">East canal: high risk. Liquid Lightning dose increased. Old City market: low risk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · SPEAK -->
+<section class="chap speak" id="speak" data-title="SPEAK: Food that blushes" aria-labelledby="h-speak">
+  <div class="split rev">
+    <div>
+      <p class="eyebrow green reveal">Organ 2 · SPEAK</p>
+      <h2 id="h-speak" class="title reveal">What if food could <span class="grad-crimson">blush?</span></h2>
+      <p class="reveal">Printed sensors on biodegradable leaf tags turn red when contamination appears.</p>
+      <p class="lede reveal">No phone. No literacy. No electricity. <strong>Just look.</strong></p>
+      <div class="tag-demo reveal">
+        <div class="leaf" id="leaf" data-state="green" aria-hidden="true"><span></span></div>
+        <div>
+          <p class="tag-state" id="tagState" aria-live="polite">Tag is <b class="g">green</b>: eat.</p>
+          <div class="tag-btns">
+            <button type="button" class="btn btn-small" id="contaminate">Add contamination</button>
+            <button type="button" class="btn btn-small btn-green" id="wash" disabled>Liquid Lightning wash</button>
+          </div>
+        </div>
+      </div>
+      <div class="chip-big reveal"><b><span class="count" data-to="14">14</span> days</b><span>2018: sensors printed on food packaging detected <em>E. coli</em> through the wrap, stable for 14 days. <span class="cite">McMaster, ACS Nano</span></span></div>
+    </div>
+    <div class="photo-tilt reveal">
+      <img src="{{ base_url }}/img/blush.webp" alt="An elderly woman's hand hovers over two banana-leaf fish parcels; one leaf tag glows green, the other has blushed crimson." loading="lazy" width="974" height="1300">
+    </div>
+  </div>
+  <p class="banner reveal"><span class="g">Green: eat.</span> <span class="r">Red: wash.</span></p>
+</section>
+
+<!-- 9 · STRIKE (HERO) -->
+<section class="chap strike" id="strike" data-title="STRIKE: Liquid Lightning" aria-labelledby="h-strike">
+  <div class="split">
+    <div class="kiosk reveal">
+      <img src="{{ base_url }}/img/kiosk.webp" alt="At dawn, a solar-roofed kiosk at an irrigation canal; violet plasma filaments crackle over flowing water that runs into green crops." loading="lazy" width="1215" height="1300">
+      <div class="plasma" aria-hidden="true"></div>
+      <button type="button" class="btn btn-glow strike-btn" id="strikeBtn">⚡ Strike the water</button>
+    </div>
+    <div>
+      <p class="eyebrow violet reveal">Organ 3 · STRIKE · the heart of LUMEN</p>
+      <h2 id="h-strike" class="title reveal">Liquid Lightning. <span class="grad-violet">We bottled it.</span></h2>
+      <p class="reveal">Every storm, lightning splits the air and fixes nitrogen into the rain. It's how the earth was fertilised long before farmers.</p>
+      <ol class="equation reveal" aria-label="Air plus water plus sunlight makes plasma">
+        <li><span aria-hidden="true">☁️</span>Air</li><li><span aria-hidden="true">💧</span>Water</li><li><span aria-hidden="true">☀️</span>Sunlight</li><li class="arrow" aria-hidden="true">→</li><li class="pl"><span aria-hidden="true">⚡</span>Plasma</li>
+      </ol>
+      <ol class="steps reveal">
+        <li><b>Kills bacteria</b>, drug-resistant or not</li>
+        <li><b>Then feeds the crop</b> as nitrate</li>
+        <li><b>Nothing living added.</b> Nothing toxic left behind.</li>
+      </ol>
+      <blockquote class="quote reveal">Antibiotics are a key. Bacteria change the lock. <strong>Plasma doesn't use a key.</strong></blockquote>
+      <div class="halo reveal"><span class="halo-lamp" aria-hidden="true"></span><p><strong>HALO:</strong> 222 nm far-UVC light disinfects markets and canteens <em>while people are in them.</em> Light that kills bacteria but can't get through skin.</p></div>
+      <p class="cite reveal">Plasma-activated water studies (2010s–2026) · Plasmaleap, Univ. of Sydney spin-out · Buonanno et al., Radiation Research 2017</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · SHARE -->
+<section class="chap share" id="share" data-title="SHARE: Owned by the people" aria-labelledby="h-share">
+  <div class="split">
+    <div>
+      <p class="eyebrow dark reveal">Organ 4 · SHARE</p>
+      <h2 id="h-share" class="title reveal">Owned by the people it protects.</h2>
+      <p class="lede reveal">Technology <em>done to</em> people fails. Technology <em>owned by</em> people lasts.</p>
+      <ul class="promises">
+        <li class="reveal"><b>Poorest plates first</b>Schools, street food and informal markets come first.</li>
+        <li class="reveal"><b>Flag the food, not the farmer</b>Red means a free wash and full pay, never a fine.</li>
+        <li class="reveal"><b>Wash, don't waste</b>Contaminated food is cleaned and kept, not binned.</li>
+        <li class="reveal"><b>~10,000 Food Guardians</b>Paid local jobs, led by women's self-help groups.</li>
+        <li class="reveal"><b>Data about food, never people</b>A community-owned data commons.</li>
+        <li class="reveal"><b>Open hardware</b>Built and repaired in Hyderabad.</li>
+      </ul>
+    </div>
+    <figure class="guardian reveal">
+      <img src="{{ base_url }}/img/guardian.webp" alt="A confident woman in a violet Food Guardian vest stands among crates of greens at golden hour, holding a scanner." loading="lazy" width="812" height="1300">
+      <figcaption>Farhana · Food Guardian. <em>Professionals, not volunteers.</em></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 11 · ONE DAY -->
+<section class="chap day" id="day" data-title="One day with LUMEN" aria-labelledby="h-day">
+  <div class="sky" id="sky" aria-hidden="true"><span class="sun" id="sun"></span></div>
+  <p class="eyebrow center reveal">One day with LUMEN</p>
+  <h2 id="h-day" class="title center reveal">One bunch of coriander. Four checkpoints.</h2>
+  <ol class="story">
+    <li class="reveal" data-sky="0"><time>05:30</time><h3>Forecast</h3><p><b>Lakshmi</b>, a coriander farmer by a Musi-fed canal, hears a voice alert. Her co-op's Liquid Lightning kiosk glows brighter: <em>dose ↑</em>.</p></li>
+    <li class="reveal" data-sky="1"><time>07:00</time><h3>Scan &amp; wash</h3><p><b>Farhana</b> scans the crates. One tag <span class="r">blushes</span>. Three minutes of plasma wash. <span class="g">Green.</span> Lakshmi is paid in full.</p></li>
+    <li class="reveal" data-sky="2"><time>12:30</time><h3>Safe school meal</h3><p><b>Arjun</b>, aged 8, grins over dal and coriander at his midday meal under soft HALO light.</p></li>
+    <li class="reveal" data-sky="3"><time>19:30</time><h3>Green at home</h3><p>Arjun's <b>grandmother</b>, who never learned to read, buys fish at dusk. The tag is green.</p></li>
+  </ol>
+  <p class="mega center reveal"><span class="grad-gold">The food told her.</span></p>
+  <p class="center muted reveal">Zero waste. One child safe.</p>
+</section>
+
+<!-- 12 · FEASIBILITY -->
+<section class="chap ladder" id="ladder" data-title="Not science fiction" aria-labelledby="h-ladder">
+  <p class="eyebrow center reveal">Feasibility</p>
+  <h2 id="h-ladder" class="title center reveal">We didn't invent new physics.<br><span class="grad-violet">We gave it a new purpose.</span></h2>
+  <div class="split">
+    <div>
+      <h3 class="sub reveal">Readiness ladder</h3>
+      <ul class="rungs">
+        <li class="reveal" style="--w:55%"><span class="yr">2018</span><span class="nm">Printed food sensors</span><span class="bar"><i></i></span><span class="st">Lab-proven</span></li>
+        <li class="reveal" style="--w:65%"><span class="yr">2019</span><span class="nm">Raman + AI bacteria ID</span><span class="bar"><i></i></span><span class="st">Clinical isolates</span></li>
+        <li class="reveal" style="--w:85%"><span class="yr">2017+</span><span class="nm">Far-UVC 222 nm</span><span class="bar"><i></i></span><span class="st">Commercial</span></li>
+        <li class="reveal" style="--w:70%"><span class="yr">2010s–26</span><span class="nm">Plasma-activated water</span><span class="bar"><i></i></span><span class="st">Many studies</span></li>
+        <li class="reveal" style="--w:90%"><span class="yr">2020s</span><span class="nm">Plasma fertiliser</span><span class="bar"><i></i></span><span class="st">Commercial</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub reveal">Roadmap</h3>
+      <ol class="road">
+        <li class="reveal"><b>Years 0–2 · Pilot</b>1 canal · 1 wholesale market · 1 fish cluster · 50 schools</li>
+        <li class="reveal"><b>Years 3–5</b>All wholesale markets and major canal heads</li>
+        <li class="reveal"><b>Years 5–10</b>Blush tags on every crate; Superbug Weather city-wide</li>
+        <li class="reveal"><b>Years 10+</b>LUMEN licensed to river cities worldwide</li>
+      </ol>
+    </div>
+  </div>
+  <p class="scorecard reveal"><span>Pilot scorecard</span> Contamination at sale <b class="dn">↓</b> Food-borne admissions <b class="dn">↓</b> Food waste <b class="dn">↓</b> Farmer income <b class="up">↑</b></p>
+  <p class="center muted reveal"><em>Defence in depth: no single layer has to be perfect.</em></p>
+</section>
+
+<!-- 13 · CIRCLE OF CARE -->
+<section class="chap care" id="care" data-title="Circle of care" aria-labelledby="h-care">
+  <div class="split">
+    <figure class="ring care-ring reveal" role="img" aria-label="The loop rewired: protected plate, fewer infections, fewer antibiotics, less resistance, cleaner rivers.">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <path id="carePath" d="M200,45 a155,155 0 1,1 -0.1,0" class="loop-line care-line"/>
+        <circle r="7" class="good"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#carePath"/></animateMotion></circle>
+        <circle r="7" class="good"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#carePath"/></animateMotion></circle>
+        <text x="200" y="196" class="ring-mid care-mid">Circle</text>
+        <text x="200" y="222" class="ring-mid care-mid">of care</text>
+      </svg>
+      <ul class="nodes n5" aria-hidden="true">
+        <li style="--a:0" class="gold">Protected plate</li><li style="--a:72">Fewer infections</li><li style="--a:144">Fewer antibiotics</li><li style="--a:216">Less resistance</li><li style="--a:288">Cleaner rivers</li>
+      </ul>
+    </figure>
+    <div>
+      <p class="eyebrow green reveal">Impact · 10+ years</p>
+      <h2 id="h-care" class="title reveal">From a circle of harm to a <span class="grad-green">circle of care.</span></h2>
+      <p class="lede reveal">Millions of illnesses. Thousands of lives. Every year. <span class="cite">Illustrative model, to be validated in pilot.</span></p>
+      <div class="chip-big reveal"><b><span class="count" data-to="50">50</span>–<span class="count" data-to="135">135</span>×</b><span>return on AMR containment: $10–27 trillion in benefits for $0.2 trillion invested. <span class="cite">World Bank, 2017</span></span></div>
+      <p class="big-text reveal">The rich pay for the badge. <span class="grad-gold">The poor get the shield.</span></p>
+      <p class="muted reveal">Nitrogen dividend: plasma-made nitrate displaces fossil fertiliser.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · CLOSE -->
+<section class="chap close" id="close" data-title="Light between soil and stomach" aria-labelledby="h-close">
+  <div class="close-plate reveal">
+    <img src="{{ base_url }}/img/plate-gold.webp" alt="The same plate, now bathed in violet-gold light: vivid green spinach, steam rising." loading="lazy" width="1107" height="1240">
+    <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="close-copy">
+    <p class="lede reveal">Hyderabad gave the world its medicines. Now it can give the world <strong>a way to eat safely again.</strong></p>
+    <h2 id="h-close" class="wordmark small reveal">LUMEN</h2>
+    <p class="title reveal"><em>Light between soil and stomach.</em></p>
+    <p class="tagline reveal">Sunlight in. Superbugs out.</p>
+    <p class="muted reveal">Seven seconds to midnight. Let's spend them protecting every plate.</p>
+  </div>
+</section>
+
+<!-- 15 · MADE WITH COPILOT -->
+<section class="chap copilot" id="copilot" data-title="Made with GitHub Copilot" aria-labelledby="h-copilot">
+  <p class="eyebrow center reveal">Post-judging showcase</p>
+  <h2 id="h-copilot" class="title center reveal">Made with GitHub Copilot</h2>
+  <p class="center reveal">From problem statement to pitch: researched, ideated and scripted with GitHub Copilot.</p>
+  <ol class="commits reveal">
+    <li><code>commit 1</code>problem statement</li><li><code>commit 2</code>research</li><li><code>commit 3</code>idea</li><li><code>commit 4</code>deck</li><li><code>commit 5</code>script</li><li class="gold"><code>commit 6</code>this website</li>
+  </ol>
+  <p class="tagline center reveal">One prompt. One idea. Every plate.</p>
+</section>
+
+<!-- REALITY CHECK -->
+<section class="chap reality" id="reality" data-title="Reality check" aria-labelledby="h-reality">
+  <p class="eyebrow center reveal">For the judges</p>
+  <h2 id="h-reality" class="title center reveal">Reality check: honest science</h2>
+  <p class="center muted reveal">The deck is set in 2199. Here is how each layer rates against today's real science.</p>
+  <div class="tiers">
+    <article class="tier t1 reveal"><h3>Strongest, already real</h3>
+      <p><b>Far-UVC (HALO):</b> 222 nm light kills airborne and surface microbes and is considered safe for occupied rooms. Already commercial.</p>
+      <p><b>Raman + deep learning (Prism):</b> published work identifies bacteria, including resistance type. Gap: lab samples, not market stalls.</p>
+      <p><b>Colour-change sensors (Blush):</b> printed pathogen-sensing packaging demonstrated as prototypes.</p></article>
+    <article class="tier t2 reveal"><h3>Plausible, unproven at scale</h3>
+      <p><b>Plasma-activated water (Liquid Lightning):</b> kills bacteria, including resistant strains, in research settings. Fertiliser from air is real but energy-hungry. Scaling to 40 million people is the biggest open question.</p></article>
+    <article class="tier t3 reveal"><h3>Weakest, mostly not technical</h3>
+      <p><b>Superbug Weather &amp; the Collective:</b> need dense, trusted data, sustained funding and community buy-in. Organisational risks, not physics.</p></article>
+  </div>
+  <h3 class="sub center reveal">Honest weaknesses a judge could raise</h3>
+  <ul class="limits">
+    <li class="reveal"><b>Coverage</b>Chokepoints only protect what passes through them.</li>
+    <li class="reveal"><b>Treats symptoms</b>It doesn't shrink the resistance reservoir.</li>
+    <li class="reveal"><b>Cost &amp; energy</b>Impact figures are labelled illustrative.</li>
+    <li class="reveal"><b>Detection limits</b>False reds could erode trust.</li>
+  </ul>
+  <p class="big-text center reveal">A layered defence that reduces risk, <span class="grad-violet">not a guarantee.</span> If one layer fails, another still stands.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="wordmark tiny">LUMEN</p>
+  <p>Clean Bite · Domain 3: Biosecurity · Challenge II</p>
+  <p><a href="{{ base_url }}/script/">Full pitch script &amp; sources</a> · <a href="{{ base_url }}/reality-check/">Reality check</a> · <a href="https://github.com/codess-aus/GHCP-Lumen">GitHub</a></p>
+  <p class="muted">Nothing living added. Nothing toxic left behind.</p>
+</footer>
+
+<script src="{{ base_url }}/js/lumen.js" defer></script>
+</body>
+</html>

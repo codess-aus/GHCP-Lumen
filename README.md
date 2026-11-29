@@ -20,3 +20,18 @@ Parts of it could work today. The full system, as pitched, is a stretch. The dec
 4. **Detection limits:** Scanners and tags may miss low-level contamination, and false reds could erode trust.
 
 Its strongest argument is that resistance doesn't matter to physical kill methods, and that the layers back each other up. If one fails, another still stands. I'd frame it as a layered defence that reduces risk, not a guarantee. Backup B2 and B3 already hold the working and sources, so they are the place to address these challenges.
+
+---
+
+## Showcase website
+
+**Live:** https://codess-aus.github.io/GHCP-Lumen/
+
+An immersive, scroll-driven pitch site built with MkDocs (Material) and a custom template (`overrides/lumen.html`, `docs/css/lumen.css`, `docs/js/lumen.js`). Sound is synthesised live with the Web Audio API, and the site deploys to GitHub Pages via `.github/workflows/pages.yml` on every push to `main`.
+
+Run locally:
+
+```bash
+pip install -r requirements.txt
+mkdocs serve
+```
